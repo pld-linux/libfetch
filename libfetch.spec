@@ -24,7 +24,7 @@ Header files for libfetch library.
 
 %prep
 %setup -q
-%patch0 -p1
+%patch -P0 -p1
 sed -i "s@^Q.*=.*@Q =@g" Makefile.linux
 
 %build
