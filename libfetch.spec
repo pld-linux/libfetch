@@ -1,4 +1,5 @@
-Summary:	libfetch provides a high-level interface for retreiving and uploading files using Uniform Resource Locators
+Summary:	High-level interface for retreiving and uploading files using Uniform Resource Locators
+Summary(pl.UTF-8):	Wysokopoziomowy interfejs do pobierania i przesyłania plików z użyciem URI
 Name:		libfetch
 Version:	2.26
 Release:	1
@@ -14,17 +15,26 @@ BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 Provides a high-level interface for retreiving and uploading files
 using Uniform Resource Locators.
 
+%description -l pl.UTF-8
+Ta biblioteka zapewnia wysokopoziomowy interfejs do pobierania i
+przesyłania plików z użyciem URI (Uniform Resource Locator).
+
 %package devel
 Summary:	Header files for libfetch library
+Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libfetch
 Group:		Development/Libraries
 Requires:	%{name} = %{version}-%{release}
 
 %description devel
 Header files for libfetch library.
 
+%description devel -l pl.UTF-8
+Pliki nagłówkowe biblioteki libfetch.
+
 %prep
 %setup -q
 %patch -P0 -p1
+
 sed -i "s@^Q.*=.*@Q =@g" Makefile.linux
 
 %build
