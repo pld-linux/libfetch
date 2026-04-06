@@ -9,6 +9,24 @@
  
  
  CFLAGS	+= -DFTP_COMBINE_CWDS -DNETBSD
+@@ -22,7 +22,7 @@ endif
+ 
+ ifeq ($(strip $(FETCH_WITH_OPENSSL)), true)
+ CFLAGS+=	-DWITH_SSL
+-LDFLAGS=	-lssl -lcrypto
++LIBS=		-lssl -lcrypto
+ endif
+ 
+ ifeq ($(strip $(DEBUG)), true)
+@@ -65,7 +65,7 @@ httperr.h: http.errors
+ libfetch.so: $(GEN) $(INCS) $(OBJS)
+ 	$(E) "  build     " $@
+ 	$(Q) rm -f $@
+-	$(Q) $(LD) $(LDFLAGS) *.o -shared -o $@
++	$(Q) $(LD) $(LDFLAGS) *.o -shared -o $@ $(LIBS)
+ 
+ libfetch.a: $(GEN) $(INCS) $(OBJS)
+ 	$(E) "  build     " $@
 @@ -79,15 +79,15 @@ clean:
  .PHONY: clean
  
