@@ -9,6 +9,7 @@ Source0:	http://gogglesmm.googlecode.com/files/%{name}-%{version}-arch.tar.gz
 # Source0-md5:	256b7875cddb348d35a6a1817819a76f
 Patch0:		makefile-user-cflags.patch
 BuildRequires:	openssl-devel
+BuildRequires:	sed >= 4.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -31,11 +32,23 @@ Header files for libfetch library.
 %description devel -l pl.UTF-8
 Pliki nagłówkowe biblioteki libfetch.
 
+%package static
+Summary:	Static libfetch library
+Summary(pl.UTF-8):	Statyczna biblioteka libfetch
+Group:		Development/Libraries
+Requires:	%{name}-devel = %{version}-%{release}
+
+%description static
+Static libfetch library.
+
+%description static -l pl.UTF-8
+Statyczna biblioteka libfetch.
+
 %prep
 %setup -q
 %patch -P0 -p1
 
-sed -i "s@^Q.*=.*@Q =@g" Makefile.linux
+%{__sed} -i "s@^Q.*=.*@Q =@g" Makefile.linux
 
 %build
 %{__make} -f Makefile.linux \
@@ -65,6 +78,9 @@ rm -rf $RPM_BUILD_ROOT
 
 %files devel
 %defattr(644,root,root,755)
-%{_mandir}/man3/fetch.*
-%{_libdir}/libfetch.a
 %{_includedir}/fetch.h
+%{_mandir}/man3/fetch.3*
+
+%files static
+%defattr(644,root,root,755)
+%{_libdir}/libfetch.a
