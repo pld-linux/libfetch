@@ -1,13 +1,16 @@
 Summary:	High-level interface for retreiving and uploading files using Uniform Resource Locators
 Summary(pl.UTF-8):	Wysokopoziomowy interfejs do pobierania i przesyłania plików z użyciem URI
 Name:		libfetch
-Version:	2.26
+Version:	2.33
 Release:	1
 License:	BSD
 Group:		Libraries
-Source0:	http://gogglesmm.googlecode.com/files/%{name}-%{version}-arch.tar.gz
-# Source0-md5:	256b7875cddb348d35a6a1817819a76f
+Source0:	https://sources.archlinux.org/other/libfetch/%{name}-%{version}.tar.gz
+# Source0-md5:	a176b94f7f30344ef8a71c047ca2136b
+# https://gitlab.alpinelinux.org/alpine/aports/-/raw/v3.8.5/main/libfetch/Makefile?ref_type=tags&inline=false
+Source1:	libfetch-Makefile
 Patch0:		makefile-user-cflags.patch
+URL:		https://cvsweb.netbsd.org/bsdweb.cgi/pkgsrc/net/libfetch/
 BuildRequires:	openssl-devel
 BuildRequires:	sed >= 4.0
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
@@ -46,9 +49,8 @@ Statyczna biblioteka libfetch.
 
 %prep
 %setup -q
+cp -p %{SOURCE1} Makefile.linux
 %patch -P0 -p1
-
-%{__sed} -i "s@^Q.*=.*@Q =@g" Makefile.linux
 
 %build
 %{__make} -f Makefile.linux \
@@ -56,7 +58,8 @@ Statyczna biblioteka libfetch.
 	LDFLAGS="%{rpmcflags} %{rpmldflags}" \
 	CC="%{__cc}" \
 	LD="%{__cc}" \
-	AR="%{__ar}"
+	AR="%{__ar}" \
+	Q=
 
 %install
 rm -rf $RPM_BUILD_ROOT
@@ -64,7 +67,8 @@ rm -rf $RPM_BUILD_ROOT
 %{__make} -f Makefile.linux install \
 	prefix="%{_prefix}" \
 	libdir="%{_libdir}" \
-	DESTDIR=$RPM_BUILD_ROOT
+	DESTDIR=$RPM_BUILD_ROOT \
+	Q=
 
 %clean
 rm -rf $RPM_BUILD_ROOT
