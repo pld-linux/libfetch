@@ -2,7 +2,7 @@ Summary:	High-level interface for retreiving and uploading files using Uniform R
 Summary(pl.UTF-8):	Wysokopoziomowy interfejs do pobierania i przesyłania plików z użyciem URI
 Name:		libfetch
 Version:	2.33
-Release:	1
+Release:	2
 License:	BSD
 Group:		Libraries
 Source0:	https://sources.archlinux.org/other/libfetch/%{name}-%{version}.tar.gz
@@ -10,6 +10,7 @@ Source0:	https://sources.archlinux.org/other/libfetch/%{name}-%{version}.tar.gz
 # https://gitlab.alpinelinux.org/alpine/aports/-/raw/v3.8.5/main/libfetch/Makefile?ref_type=tags&inline=false
 Source1:	libfetch-Makefile
 Patch0:		makefile-user-cflags.patch
+Patch1:		libfetch-CVE-2021-36159.patch
 URL:		https://cvsweb.netbsd.org/bsdweb.cgi/pkgsrc/net/libfetch/
 BuildRequires:	openssl-devel
 BuildRequires:	sed >= 4.0
@@ -51,6 +52,7 @@ Statyczna biblioteka libfetch.
 %setup -q
 cp -p %{SOURCE1} Makefile.linux
 %patch -P0 -p1
+%patch -P1 -p1
 
 %build
 %{__make} -f Makefile.linux \
